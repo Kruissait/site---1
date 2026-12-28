@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Парикмахерская на Садовой, 9 — Казань</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: #141210;
+      color: #fff;
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: #0d0c0b;
+      border-bottom: 1px solid #2a2621;
+      position: sticky;
+      top: 0;
+    }
+    .logo {
+      color: #f5a623;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .burger {
+      background: #1f1c18;
+      border: 1px solid #3a342c;
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 32px 24px;
+      background: radial-gradient(circle at 50% 40%, #352417 0%, #141210 65%);
+    }
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: #b8b2aa;
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 14px 28px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      width: 220px;
+    }
+    .btn-primary {
+      background: #f5a623;
+      color: #fff;
+    }
+    .btn-outline {
+      border: 2px solid #f5a623;
+      color: #f5a623;
+      background: transparent;
+    }
+    .section {
+      padding: 40px 24px;
+      background: #0f0e0d;
+    }
+    .section h2 {
+      font-size: 26px;
+      margin-bottom: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #1c1916;
+      border: 1px solid #2e2923;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      color: #f5a623;
+      margin-bottom: 8px;
+    }
+    .price {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Мой первый сайт</div>
+    <button class="burger">☰</button>
+  </header>
+
+  <section class="hero">
+    <h1>Мой первый сайт с deepseek</h1>
+    <p>Парикмахерская на Садовой, 9. Мужская стрижка — 350 ₽, женская — 600 ₽. Без записи и предварительной оплаты.</p>
+    <a class="btn btn-primary" href="tel:+79869042533">Записаться</a>
+    <a class="btn btn-outline" href="tel:+79869042533">Позвонить</a>
+  </section>
+
+  <section class="section">
+    <h2>Услуги и цены</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Мужская стрижка</h3>
+        <p>Классическая или современная стрижка</p>
+        <div class="price">350 ₽</div>
+      </div>
+      <div class="card">
+        <h3>Женская стрижка</h3>
+        <p>Стрижка любой сложности</p>
+        <div class="price">600 ₽</div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
