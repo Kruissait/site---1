@@ -132,7 +132,7 @@
   textarea{min-height:90px;resize:vertical}
   .form-note{font-size:12px;color:var(--muted)}
   .contacts{display:grid;gap:16px}
-  .contact-line{display:flex;gap:10px;align-items:center;font-size:16px;margin-bottom:8px}
+  .contact-line{display:flex;gap:10px;align-items:center;font-size:16px;margin-bottom:8px;flex-wrap:wrap}
   .contact-line a{text-decoration:none;font-weight:600;color:var(--accent)}
   iframe.map{width:100%;height:320px;border:0;border-radius:var(--radius);border:1px solid var(--line)}
   footer{padding:32px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
@@ -258,11 +258,10 @@
     <h2>Запись онлайн</h2>
     <p class="muted">Оставьте заявку или позвоните: <a href="tel:+79869042533" style="font-weight:600;color:var(--accent)">+7 986 904-25-33</a>. Перезвоним в течение 15 минут в рабочее время.</p>
 
-    <form style="margin-top:16px" action="https://formsubmit.co/soldaatkinanatolij@gmail.com" method="POST">
+    <form id="bookingForm" style="margin-top:16px" action="https://formsubmit.co/soldaatkinanatolij@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="Новая заявка с сайта парикмахерской">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://kruissait.github.io/site---1/">
       <div>
         <label for="name">Ваше имя</label>
         <input id="name" name="Имя" type="text" placeholder="Как к вам обращаться" required>
@@ -286,8 +285,16 @@
         <textarea id="comment" name="Комментарий" placeholder="Например: завтра после 15:00"></textarea>
       </div>
       <button class="btn block" type="submit">Отправить заявку</button>
-      <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Без предоплаты.</p>
+      <p class="form-note" id="formStatus">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Без предоплаты.</p>
     </form>
+
+    <div style="margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center">
+      <p class="muted" style="margin-bottom:12px">Или напишите напрямую в MAX / позвоните:</p>
+      <div class="row" style="justify-content:center">
+        <a class="btn ghost" href="https://max.ru/u/f9LHodD0cOIDTrNDoKcahuAdyMik1ot4xKmCzk6mxkH1OH_UorNmOoxjcoo" target="_blank" rel="noopener">Написать в MAX</a>
+        <a class="btn" href="tel:+79869042533">Позвонить</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -298,6 +305,7 @@
       <div class="card">
         <div class="contact-line">📍 Адрес: <a href="https://yandex.ru/maps/?text=Казань,+Садовая+9" target="_blank" rel="noopener">Казань, ул. Садовая, 9</a></div>
         <div class="contact-line">📞 Телефон: <a href="tel:+79869042533">+7 986 904-25-33</a></div>
+        <div class="contact-line">💬 MAX: <a href="https://max.ru/u/f9LHodD0cOIDTrNDoKcahuAdyMik1ot4xKmCzk6mxkH1OH_UorNmOoxjcoo" target="_blank" rel="noopener">Написать в MAX</a></div>
         <div class="contact-line">🕒 Режим работы: ежедневно 10:00–20:00</div>
       </div>
       <iframe class="map" src="https://yandex.ru/map-widget/v1/?text=Казань%2C%20Садовая%209&z=16" loading="lazy" title="Карта: Казань, Садовая 9"></iframe>
@@ -312,6 +320,26 @@
     <p>© 2026 Парикмахерская «Круиссайт». Казань, ул. Садовая, 9. <a href="tel:+79869042533">+7 986 904-25-33</a></p>
   </div>
 </footer>
+
+<script>
+document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const status = document.getElementById('formStatus');
+  status.textContent = 'Отправляем заявку...';
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/soldaatkinanatolij@gmail.com', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(this)
+    });
+    if (!res.ok) throw new Error('fail');
+    status.textContent = 'Спасибо! Заявка принята — мы перезвоним в ближайшее время.';
+    this.reset();
+  } catch (err) {
+    status.textContent = 'Почтовый сервис временно недоступен. Пожалуйста, позвоните по номеру +7 986 904-25-33 или напишите в MAX.';
+  }
+});
+</script>
 
 </body>
 </html>
